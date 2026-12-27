@@ -1,0 +1,98 @@
+=== RAPORT ANALIZY STATYSTYCZNEJ ===
+
+=== MODEL 1 ===
+
+Call:
+glm(formula = formula, family = binomial(link = "logit"), data = data, 
+    na.action = na.fail)
+
+Deviance Residuals: 
+    Min       1Q   Median       3Q      Max  
+-2.0230  -1.0687   0.4159   1.1103   1.7417  
+
+Coefficients:
+             Estimate Std. Error z value Pr(>|z|)    
+(Intercept) -1.906727   0.270399  -7.052 1.77e-12 ***
+wiek         0.035424   0.006283   5.638 1.72e-08 ***
+lojalnosc    0.086638   0.015580   5.561 2.68e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 1107.1  on 798  degrees of freedom
+Residual deviance: 1005.5  on 796  degrees of freedom
+AIC: 1011.5
+
+Number of Fisher Scoring iterations: 4
+
+
+=== MODEL 2 ===
+
+Call:
+glm(formula = formula, family = binomial(link = "logit"), data = data, 
+    na.action = na.fail)
+
+Deviance Residuals: 
+    Min       1Q   Median       3Q      Max  
+-2.1057  -1.0224   0.3632   1.0016   2.0060  
+
+Coefficients:
+                    Estimate Std. Error z value Pr(>|z|)    
+(Intercept)        -1.706041   0.338850  -5.035 4.78e-07 ***
+wiek                0.027692   0.006835   4.051 5.09e-05 ***
+lojalnosc           0.095192   0.016159   5.891 3.84e-09 ***
+plecM              -0.105289   0.157631  -0.668   0.5042    
+zamieszkanieMiasto  0.735308   0.165883   4.433 9.31e-06 ***
+stan.cywilnyS      -1.074923   0.195716  -5.492 3.97e-08 ***
+stan.cywilnyO      -0.478972   0.229707  -2.085   0.0371 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 1107.10  on 798  degrees of freedom
+Residual deviance:  952.58  on 792  degrees of freedom
+AIC: 966.58
+
+Number of Fisher Scoring iterations: 4
+
+
+=== TEST ILORAZU WIARYGODNOSCI ===
+Analysis of Deviance Table
+
+Model 1: y ~ wiek + lojalnosc
+Model 2: y ~ wiek + lojalnosc + plec + zamieszkanie + stan.cywilny
+  Resid. Df Resid. Dev Df Deviance  Pr(>Chi)    
+1       796    1005.46                          
+2       792     952.58  4   52.879 9.032e-11 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+=== POROWNANIE AIC ===
+       df      AIC
+model1  3 1011.458
+model2  7  966.579
+
+=== WYBRANY MODEL ===
+y ~ wiek + lojalnosc + plec + zamieszkanie + stan.cywilny
+<environment: 0x5f88a3254a80>
+
+=== KONFIGURACJA KLASYFIKACJI ===
+Threshold: 0.5 
+AUC: 0.7132455 
+
+=== MACIERZ POMYLEK ===
+      Predicted
+Actual  0  1
+     0 63 35
+     1 34 69
+
+=== METRYKI ===
+       metric     value percentage
+1         npv 0.6494845   64.94845
+2         ppv 0.6634615   66.34615
+3 specificity 0.6428571   64.28571
+4 sensitivity 0.6699029   66.99029
+5  odds_ratio 3.6529412         NA
+6    accuracy 0.6567164   65.67164
